@@ -1,0 +1,418 @@
+/* =========================================
+   StickTask — Widget styles
+   ========================================= */
+
+#sticktask-app {
+    --nf-primary: #FF572B;
+    --nf-primary-btn: #C9431E;
+    --nf-text: #111827;
+    --nf-text-2: #64748B;
+    --nf-text-3: #94A3B8;
+    --nf-bg: #FFFFFF;
+    --nf-bg-soft: #F8FAFC;
+    --nf-bg-hover: #F1F5F9;
+    --nf-bg-active: #FFF0E8;
+    --nf-border: #E2E8F0;
+    --nf-border-2: #CBD5E1;
+    --nf-error: #DC2626;
+    --nf-todo-bg: #F1F5F9; --nf-todo-tx: #475569;
+    --nf-prog-bg: #FFFBEB; --nf-prog-tx: #B45309;
+    --nf-done-bg: #F0FDF4; --nf-done-tx: #16A34A;
+    --nf-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --nf-r-widget: 16px; --nf-r-card: 12px; --nf-r-sm: 8px;
+    --nf-shadow: 0 12px 32px -8px rgba(15,23,42,.18), 0 4px 10px -4px rgba(15,23,42,.08);
+    --nf-shadow-drag: 0 24px 48px -12px rgba(15,23,42,.28);
+
+    position: fixed !important; bottom: 24px; right: 24px; width: 420px; max-width: 92vw; max-height: 85vh;
+    background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; 
+    border-radius: var(--nf-r-widget) !important; box-shadow: var(--nf-shadow) !important;
+    font-family: var(--nf-font) !important; font-size: 13px; line-height: 1.5;
+    color: var(--nf-text) !important; z-index: 999999;
+    display: flex !important; flex-direction: column !important; overflow: hidden;
+    transition: box-shadow .2s ease; box-sizing: border-box !important;
+}
+#sticktask-app.nf-dragging { box-shadow: var(--nf-shadow-drag) !important; }
+
+/* Scoped Reset */
+#sticktask-app *, #sticktask-app *::before, #sticktask-app *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: inherit; line-height: inherit; }
+#sticktask-app button, #sticktask-app input, #sticktask-app select, #sticktask-app textarea { font: inherit; color: inherit; background: transparent; border: none; outline: none; box-shadow: none; -webkit-appearance: none; appearance: none; }
+#sticktask-app svg { display: block; flex: none; width: 16px; height: 16px; }
+
+/* ---------- Header ---------- */
+#sticktask-app .nf-header { display: flex !important; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--nf-bg) !important; border-bottom: 1px solid var(--nf-border) !important; cursor: grab; user-select: none; flex: none; }
+#sticktask-app .nf-header:active { cursor: grabbing; }
+#sticktask-app .nf-brand { display: flex; flex-direction: column; gap: 2px; }
+#sticktask-app .nf-brand-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--nf-text) !important; letter-spacing: -.01em; }
+#sticktask-app .nf-logo { width: 26px; height: 26px; border-radius: 8px; background: var(--nf-bg-active) !important; color: var(--nf-primary) !important; display: flex; align-items: center; justify-content: center; }
+#sticktask-app .nf-logo svg { width: 18px; height: 18px; }
+#sticktask-app .nf-brand-subtitle { font-size: 11px; color: var(--nf-text-2) !important; font-weight: 500; }
+#sticktask-app .nf-header-actions { display: flex; align-items: center; gap: 4px; }
+#sticktask-app .nf-icon-btn { width: 32px; height: 32px; border-radius: var(--nf-r-sm) !important; display: flex; align-items: center; justify-content: center; color: var(--nf-text-2) !important; background: transparent !important; cursor: pointer; transition: background .15s, color .15s; border: none !important; }
+#sticktask-app .nf-icon-btn svg { width: 16px; height: 16px; }
+#sticktask-app .nf-icon-btn:hover { background: var(--nf-bg-hover) !important; color: var(--nf-text) !important; }
+#sticktask-app .nf-icon-btn.primary { background: var(--nf-primary) !important; color: #fff !important; }
+#sticktask-app .nf-icon-btn.primary:hover { background: var(--nf-primary-btn) !important; }
+
+/* ---------- Toolbar ---------- */
+#sticktask-app .nf-toolbar { padding: 12px 16px; border-bottom: 1px solid var(--nf-border) !important; background: var(--nf-bg) !important; flex: none; }
+#sticktask-app .nf-search-box { position: relative; margin-bottom: 10px; }
+#sticktask-app .nf-search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--nf-text-3) !important; }
+#sticktask-app .nf-search-box input { width: 100% !important; padding: 9px 12px 9px 34px; background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; border-radius: var(--nf-r-sm) !important; color: var(--nf-text) !important; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+#sticktask-app .nf-search-box input::placeholder { color: var(--nf-text-3) !important; }
+#sticktask-app .nf-search-box input:focus { border-color: var(--nf-primary) !important; box-shadow: 0 0 0 3px var(--nf-bg-active) !important; }
+#sticktask-app .nf-filters { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; }
+#sticktask-app .nf-filter-chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 5px 12px; border-radius: 20px !important; font-size: 12px; font-weight: 500; background: var(--nf-bg-hover) !important; color: var(--nf-text-2) !important; border: 1px solid transparent !important; cursor: pointer; transition: all .15s; flex-shrink: 0; }
+#sticktask-app .nf-filter-chip:hover { background: var(--nf-border) !important; color: var(--nf-text) !important; }
+#sticktask-app .nf-filter-chip.active { background: var(--nf-bg-active) !important; color: var(--nf-primary-btn) !important; border-color: var(--nf-primary) !important; }#sticktask-app .nf-filters::-webkit-scrollbar { display: none; }
+#sticktask-app .nf-filter-chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 5px 12px; border-radius: 20px !important; font-size: 12px; font-weight: 500; background: var(--nf-bg-hover) !important; color: var(--nf-text-2) !important; border: 1px solid transparent !important; cursor: pointer; transition: all .15s; flex-shrink: 0; }
+#sticktask-app .nf-filter-chip:hover { background: var(--nf-border) !important; color: var(--nf-text) !important; }
+#sticktask-app .nf-filter-chip.active { background: var(--nf-bg-active) !important; color: var(--nf-primary-btn) !important; border-color: var(--nf-primary) !important; }
+#sticktask-app .nf-filter-count { font-size: 11px; opacity: .7; font-weight: 600; }
+
+/* ---------- Notes Container ---------- */
+#sticktask-app .nf-notes-container { flex: 1 1 auto; overflow-y: auto; padding: 14px; background: var(--nf-bg-soft) !important; }
+#sticktask-app .nf-notes-container::-webkit-scrollbar { width: 7px; }
+#sticktask-app .nf-notes-container::-webkit-scrollbar-thumb { background: var(--nf-border-2) !important; border-radius: 4px; }
+#sticktask-app .nf-notes-container::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Note Card ---------- */
+#sticktask-app .nf-note-card { position: relative; background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; border-radius: var(--nf-r-card) !important; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.04) !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+#sticktask-app .nf-note-card:last-child { margin-bottom: 0; }
+#sticktask-app .nf-note-card:hover { border-color: var(--nf-border-2) !important; box-shadow: 0 6px 16px -6px rgba(15,23,42,.12) !important; }
+#sticktask-app .nf-note-card.pinned { border-left: 3px solid var(--nf-primary) !important; }
+#sticktask-app .nf-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+#sticktask-app .nf-card-title { font-size: 14px; font-weight: 600; color: var(--nf-text) !important; line-height: 1.35; flex: 1; word-break: break-word; }
+#sticktask-app .nf-card-menu { width: 26px; height: 26px; border-radius: 6px; flex: none; margin: -4px -4px 0 0; display: flex; align-items: center; justify-content: center; color: var(--nf-text-3) !important; cursor: pointer; transition: background .15s, color .15s; background: transparent !important; border: none !important; }
+#sticktask-app .nf-card-menu svg { width: 16px; height: 16px; }
+#sticktask-app .nf-card-menu:hover { background: var(--nf-bg-hover) !important; color: var(--nf-text) !important; }
+#sticktask-app .nf-card-content { font-size: 13px; color: var(--nf-text-2) !important; margin-bottom: 12px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+#sticktask-app .nf-card-content.collapsed { max-height: 42px; overflow: hidden; position: relative; }
+#sticktask-app .nf-card-content.collapsed::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: linear-gradient(180deg, rgba(255,255,255,0), var(--nf-bg)); }
+#sticktask-app .nf-expand-toggle { font-size: 12px; color: var(--nf-primary-btn) !important; cursor: pointer; background: none !important; border: none !important; padding: 0; margin: -6px 0 10px; font-weight: 500; }
+#sticktask-app .nf-expand-toggle:hover { text-decoration: underline; }
+#sticktask-app .nf-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#sticktask-app .nf-meta-left { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--nf-text-2) !important; }
+#sticktask-app .nf-meta-right { display: flex; align-items: center; gap: 8px; }
+#sticktask-app .nf-avatar { width: 20px; height: 20px; border-radius: 50% !important; object-fit: cover; border: 1px solid var(--nf-border) !important; background: var(--nf-bg-hover) !important; }
+#sticktask-app .nf-arrow { color: var(--nf-text-3) !important; font-size: 11px; }
+#sticktask-app .nf-status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px !important; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid transparent !important; transition: opacity .15s; }
+#sticktask-app .nf-status-pill:hover { opacity: .8; }
+#sticktask-app .nf-status-pill .nf-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+#sticktask-app .nf-status-todo { background: var(--nf-todo-bg) !important; color: var(--nf-todo-tx) !important; }
+#sticktask-app .nf-status-progress { background: var(--nf-prog-bg) !important; color: var(--nf-prog-tx) !important; }
+#sticktask-app .nf-status-completed { background: var(--nf-done-bg) !important; color: var(--nf-done-tx) !important; }
+#sticktask-app .nf-meta-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--nf-text-3) !important; cursor: pointer; background: none !important; border: none !important; padding: 3px 5px; border-radius: 6px; transition: background .15s, color .15s; }
+#sticktask-app .nf-meta-btn svg { width: 13px; height: 13px; }
+#sticktask-app .nf-meta-btn:hover { background: var(--nf-bg-hover) !important; color: var(--nf-primary) !important; }
+#sticktask-app .nf-meta-btn.active { color: var(--nf-primary) !important; }
+
+/* ---------- Expandable Sections ---------- */
+#sticktask-app .nf-expandable { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--nf-border) !important; }
+#sticktask-app .nf-expandable.show { display: block; }
+#sticktask-app .nf-section-title { font-size: 10px; font-weight: 700; color: var(--nf-text-3) !important; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+#sticktask-app .nf-reply-item { display: flex; gap: 8px; margin-bottom: 12px; }
+#sticktask-app .nf-reply-body { flex: 1; }
+#sticktask-app .nf-reply-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+#sticktask-app .nf-reply-author { font-size: 12px; font-weight: 600; color: var(--nf-text) !important; }
+#sticktask-app .nf-reply-date { font-size: 10px; color: var(--nf-text-3) !important; }
+#sticktask-app .nf-reply-edited { font-size: 10px; color: var(--nf-text-3) !important; font-style: italic; }
+#sticktask-app .nf-reply-text { font-size: 12px; color: var(--nf-text-2) !important; line-height: 1.5; }
+#sticktask-app .nf-reply-composer { display: flex; gap: 8px; align-items: flex-end; margin-top: 4px; position: relative; }
+#sticktask-app .nf-reply-input { flex: 1; padding: 9px 12px; background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; border-radius: var(--nf-r-sm) !important; font-size: 12px; color: var(--nf-text) !important; resize: none; min-height: 38px; max-height: 120px; transition: border-color .15s, box-shadow .15s; }
+#sticktask-app .nf-reply-input::placeholder { color: var(--nf-text-3) !important; }
+#sticktask-app .nf-reply-input:focus { border-color: var(--nf-primary) !important; box-shadow: 0 0 0 3px var(--nf-bg-active) !important; }
+#sticktask-app .nf-send-btn { width: 38px; height: 38px; flex: none; border-radius: var(--nf-r-sm) !important; background: var(--nf-primary) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .15s; border: none !important; }
+#sticktask-app .nf-send-btn svg { width: 16px; height: 16px; }
+#sticktask-app .nf-send-btn:hover { background: var(--nf-primary-btn) !important; }
+#sticktask-app .nf-send-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- History Timeline ---------- */
+#sticktask-app .nf-timeline { position: relative; padding-left: 18px; }
+#sticktask-app .nf-timeline::before { content: ''; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 2px; background: var(--nf-border) !important; border-radius: 2px; }
+#sticktask-app .nf-tl-item { position: relative; margin-bottom: 14px; }
+#sticktask-app .nf-tl-item:last-child { margin-bottom: 0; }
+#sticktask-app .nf-tl-item::before { content: ''; position: absolute; left: -17px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--nf-bg) !important; border: 2px solid var(--nf-primary) !important; }
+#sticktask-app .nf-tl-text { font-size: 12px; color: var(--nf-text-2) !important; line-height: 1.4; }
+#sticktask-app .nf-tl-text strong { color: var(--nf-text) !important; font-weight: 600; }
+#sticktask-app .nf-tl-date { display: block; font-size: 10px; color: var(--nf-text-3) !important; margin-top: 2px; }
+
+/* ---------- Empty / Loading ---------- */
+#sticktask-app .nf-empty-state, #sticktask-app .nf-loading { text-align: center; padding: 36px 16px; color: var(--nf-text-3) !important; font-size: 12px; }
+#sticktask-app .nf-empty-state svg { margin: 0 auto 10px; opacity: .5; width: 30px; height: 30px; }
+
+/* ---------- Dropdown ---------- */
+#sticktask-app .nf-dropdown { position: absolute; display: none; min-width: 172px; padding: 5px; background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; border-radius: var(--nf-r-sm) !important; box-shadow: var(--nf-shadow) !important; z-index: 1000000; }
+#sticktask-app .nf-dropdown.show { display: block; }
+#sticktask-app .nf-dd-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; border-radius: 6px; font-size: 13px; color: var(--nf-text) !important; cursor: pointer; background: transparent !important; border: none !important; text-align: left; transition: background .12s; }
+#sticktask-app .nf-dd-item svg { width: 14px; height: 14px; }
+#sticktask-app .nf-dd-item:hover { background: var(--nf-bg-hover) !important; }
+#sticktask-app .nf-dd-item.danger { color: var(--nf-error) !important; }
+#sticktask-app .nf-dd-item.danger:hover { background: #FEF2F2 !important; }
+#sticktask-app .nf-dd-sep { height: 1px; background: var(--nf-border) !important; margin: 4px 6px; }
+
+/* ---------- Minimized Pill ---------- */
+#sticktask-app .nf-minimized-pill { display: none; align-items: center; gap: 8px; padding: 10px 18px 10px 12px; background: var(--nf-bg) !important; border: 1px solid var(--nf-border) !important; border-radius: 40px !important; box-shadow: var(--nf-shadow) !important; cursor: grab; user-select: none; position: relative; transition: box-shadow .2s, transform .15s; }
+#sticktask-app .nf-minimized-pill:hover { transform: translateY(-1px); box-shadow: var(--nf-shadow-drag) !important; }
+#sticktask-app .nf-minimized-pill:active { cursor: grabbing; }
+#sticktask-app .nf-pill-logo { width: 24px; height: 24px; border-radius: 7px; background: var(--nf-primary) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; flex: none; }
+#sticktask-app .nf-pill-logo svg { width: 16px; height: 16px; }
+#sticktask-app .nf-pill-text { font-size: 13px; font-weight: 600; color: var(--nf-text) !important; }
+#sticktask-app .nf-unread-badge { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; background: var(--nf-error) !important; color: #fff !important; font-size: 10px; font-weight: 700; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--nf-bg) !important; }
+
+#sticktask-app.minimized { width: auto !important; max-height: none !important; background: transparent !important; border: none !important; box-shadow: none !important; overflow: visible; }
+#sticktask-app.minimized .nf-header, #sticktask-app.minimized .nf-toolbar, #sticktask-app.minimized .nf-notes-container, #sticktask-app.minimized .nf-dropdown { display: none !important; }
+#sticktask-app.minimized .nf-minimized-pill { display: inline-flex !important; }
+
+@media (max-width: 480px) { #sticktask-app { left: 12px !important; right: 12px !important; bottom: 12px; width: auto; max-height: 70vh; } #sticktask-app.minimized { left: auto !important; } }
+
+/* ================= Modals ================= */
+#sticktask-modal-root, #sticktask-settings-root { position: fixed; inset: 0; z-index: 1000000; display: none; font-family: var(--nf-font); }
+#sticktask-modal-root.open, #sticktask-settings-root.open { display: block; }
+#sticktask-modal-root .nf-modal-backdrop, #sticktask-settings-root .nf-modal-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.45); backdrop-filter: blur(2px); animation: nfFade .18s ease; }
+#sticktask-modal-root .nf-modal, #sticktask-settings-root .nf-modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 440px; max-width: 92vw; max-height: 88vh; overflow: auto; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 24px 60px -12px rgba(15,23,42,.35); animation: nfPop .2s cubic-bezier(.16,1,.3,1); }
+@keyframes nfFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes nfPop { from { opacity: 0; transform: translate(-50%, -46%) scale(.97) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+
+#sticktask-modal-root *, #sticktask-modal-root *::before, #sticktask-modal-root *::after, #sticktask-settings-root *, #sticktask-settings-root *::before, #sticktask-settings-root *::after { box-sizing: border-box; }
+#sticktask-modal-root .nf-modal-head, #sticktask-settings-root .nf-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; }
+#sticktask-modal-root .nf-modal-head h3, #sticktask-settings-root .nf-modal-head h3 { margin: 0; font-size: 15px; font-weight: 600; color: #111827; }
+#sticktask-modal-root .nf-icon-btn, #sticktask-settings-root .nf-icon-btn { width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; color: #64748B; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#sticktask-modal-root .nf-icon-btn svg, #sticktask-settings-root .nf-icon-btn svg { width: 16px; height: 16px; }
+#sticktask-modal-root .nf-icon-btn:hover, #sticktask-settings-root .nf-icon-btn:hover { background: #F1F5F9; color: #111827; }
+#sticktask-modal-root .nf-modal-body, #sticktask-settings-root .nf-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+#sticktask-modal-root .nf-field, #sticktask-settings-root .nf-field { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+#sticktask-modal-root .nf-field > span, #sticktask-settings-root .nf-field > span { font-size: 12px; font-weight: 600; color: #475569; }
+#sticktask-modal-root .nf-field input, #sticktask-modal-root .nf-field select, #sticktask-modal-root .nf-field textarea, #sticktask-settings-root .nf-field input, #sticktask-settings-root .nf-field select, #sticktask-settings-root .nf-field textarea { width: 100%; padding: 10px 12px; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #111827; transition: border-color .15s, box-shadow .15s; }
+#sticktask-modal-root .nf-field textarea, #sticktask-settings-root .nf-field textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+#sticktask-modal-root .nf-field input:focus, #sticktask-modal-root .nf-field select:focus, #sticktask-modal-root .nf-field textarea:focus, #sticktask-settings-root .nf-field input:focus, #sticktask-settings-root .nf-field select:focus, #sticktask-settings-root .nf-field textarea:focus { border-color: #FF572B; box-shadow: 0 0 0 3px #FFF0E8; outline: none; }
+#sticktask-modal-root .nf-field input::placeholder, #sticktask-modal-root .nf-field textarea::placeholder, #sticktask-settings-root .nf-field input::placeholder, #sticktask-settings-root .nf-field textarea::placeholder { color: #94A3B8; }
+#sticktask-modal-root .nf-field-row, #sticktask-settings-root .nf-field-row { display: flex; gap: 12px; }
+#sticktask-modal-root .nf-modal-foot, #sticktask-settings-root .nf-modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid #E2E8F0; }
+#sticktask-modal-root .nf-btn-ghost, #sticktask-settings-root .nf-btn-ghost { padding: 9px 16px; border-radius: 8px; background: #fff; border: 1px solid #E2E8F0; color: #475569; font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s; }
+#sticktask-modal-root .nf-btn-ghost:hover, #sticktask-settings-root .nf-btn-ghost:hover { background: #F8FAFC; }
+#sticktask-modal-root .nf-btn-primary, #sticktask-settings-root .nf-btn-primary { padding: 9px 18px; border-radius: 8px; background: var(--nf-primary, #FF572B); border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s; }
+#sticktask-modal-root .nf-btn-primary:hover, #sticktask-settings-root .nf-btn-primary:hover { background: var(--nf-primary-btn, #C9431E); }
+#sticktask-modal-root .nf-btn-primary:disabled, #sticktask-settings-root .nf-btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 480px) { #sticktask-modal-root .nf-field-row, #sticktask-settings-root .nf-field-row { flex-direction: column; } }
+
+/* ---------- Settings Specifics ---------- */
+#sticktask-settings-root .nf-setting-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F5F9; }
+#sticktask-settings-root .nf-setting-row:last-child { border-bottom: none; }
+#sticktask-settings-root .nf-setting-title { font-size: 13px; font-weight: 600; color: #111827; }
+#sticktask-settings-root .nf-setting-desc { font-size: 11px; color: #64748B; margin-top: 2px; }
+#sticktask-settings-root .nf-about { margin-top: 16px; padding-top: 16px; border-top: 1px solid #E2E8F0; font-size: 12px; color: #475569; }
+#sticktask-settings-root .nf-switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+#sticktask-settings-root .nf-switch input { opacity: 0; width: 0; height: 0; }
+#sticktask-settings-root .nf-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #CBD5E1; transition: .3s; border-radius: 20px; }
+#sticktask-settings-root .nf-slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+#sticktask-settings-root input:checked + .nf-slider { background-color: #FF572B; }
+#sticktask-settings-root input:checked + .nf-slider:before { transform: translateX(16px); }
+
+/* ---------- Toasts ---------- */
+#sticktask-toast-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1000001; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.nf-toast { background: #111827; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; box-shadow: 0 10px 15px -3px rgba(0,0,0,.2); display: flex; align-items: center; gap: 8px; animation: nfToastIn .3s cubic-bezier(.16,1,.3,1); pointer-events: auto; }
+.nf-toast.success { background: #16A34A; }
+.nf-toast.error { background: #DC2626; }
+@keyframes nfToastIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nfToastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
+
+/* ===== Markdown & Mentions ===== */
+#sticktask-app .nf-mention { color: #C9431E; font-weight: 600; background: #FFF0E8; padding: 1px 5px; border-radius: 5px; }
+#sticktask-app .nf-card-content code, #sticktask-app .nf-reply-text code { background: #F1F5F9; color: #0F172A; padding: 1px 5px; border-radius: 4px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+#sticktask-app .nf-card-content a, #sticktask-app .nf-reply-text a { color: #FF572B; text-decoration: none; font-weight: 500; }
+#sticktask-app .nf-card-content a:hover, #sticktask-app .nf-reply-text a:hover { text-decoration: underline; }
+#sticktask-app .nf-page-chip.active { background: #FFF0E8; color: #C9431E; border-color: #FF572B; }
+
+/* ===== @Mention Autocomplete Popup ===== */
+#sticktask-app .nf-mention-popup {
+    position: absolute; bottom: calc(100% + 8px); left: 0; width: 220px; max-height: 180px;
+    overflow-y: auto; background: var(--nf-bg); border: 1px solid var(--nf-border);
+    border-radius: 8px; box-shadow: var(--nf-shadow); z-index: 1000002; padding: 4px; display: none;
+}
+#sticktask-app .nf-mention-popup.show { display: block; }
+#sticktask-app .nf-mention-item {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; color: var(--nf-text); transition: background .12s;
+}
+#sticktask-app .nf-mention-item:hover, #sticktask-app .nf-mention-item.active { background: var(--nf-bg-hover); }
+#sticktask-app .nf-mention-item img { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--nf-border); }
+#sticktask-app .nf-mention-item .nf-mention-name { font-weight: 500; }
+#sticktask-app .nf-mention-empty { padding: 8px; text-align: center; font-size: 12px; color: var(--nf-text-3); }
+
+/* ===== DARK MODE - COMPLETE ===== */
+
+/* Main widget dark variables */
+#sticktask-app.nf-dark {
+    --nf-primary: #FF6B4A;
+    --nf-primary-btn: #FF572B;
+    --nf-text: #F1F5F9;
+    --nf-text-2: #94A3B8;
+    --nf-text-3: #64748B;
+    --nf-bg: #0F172A;
+    --nf-bg-soft: #0B1120;
+    --nf-bg-hover: #1E293B;
+    --nf-bg-active: #2A1A12;
+    --nf-border: #1E293B;
+    --nf-border-2: #334155;
+    --nf-todo-bg: #1E293B; --nf-todo-tx: #CBD5E1;
+    --nf-prog-bg: #2A1F0A; --nf-prog-tx: #FBBF24;
+    --nf-done-bg: #0A2A1A; --nf-done-tx: #4ADE80;
+    --nf-shadow: 0 12px 32px -8px rgba(0,0,0,.5), 0 4px 10px -4px rgba(0,0,0,.4);
+    --nf-shadow-drag: 0 24px 48px -12px rgba(0,0,0,.6);
+}
+
+/* Widget elements */
+#sticktask-app.nf-dark .nf-logo { background: var(--nf-bg-active) !important; }
+#sticktask-app.nf-dark .nf-card-menu:hover { background: var(--nf-bg-hover) !important; }
+#sticktask-app.nf-dark .nf-search-box input { background: var(--nf-bg) !important; }
+#sticktask-app.nf-dark .nf-reply-input { background: var(--nf-bg) !important; }
+#sticktask-app.nf-dark .nf-mention { background: #2A1A12; color: #FF6B4A; }
+#sticktask-app.nf-dark .nf-card-content code, #sticktask-app.nf-dark .nf-reply-text code { background: #1E293B; color: #F1F5F9; }
+#sticktask-app.nf-dark .nf-card-content a, #sticktask-app.nf-dark .nf-reply-text a { color: #FF6B4A; }
+#sticktask-app.nf-dark .nf-card-content.collapsed::after { background: linear-gradient(180deg, rgba(15,23,42,0), var(--nf-bg)); }
+#sticktask-app.nf-dark .nf-minimized-pill { background: #0F172A !important; border-color: #1E293B !important; }
+#sticktask-app.nf-dark .nf-minimized-pill:hover { background: #1E293B !important; }
+#sticktask-app.nf-dark .nf-pill-text { color: #F1F5F9 !important; }
+#sticktask-app.nf-dark .nf-toast { background: #1E293B !important; color: #F1F5F9 !important; }
+#sticktask-app.nf-dark .nf-dropdown { background: #0F172A !important; border-color: #1E293B !important; }
+#sticktask-app.nf-dark .nf-dd-item { color: #F1F5F9 !important; }
+#sticktask-app.nf-dark .nf-dd-item:hover { background: #1E293B !important; }
+#sticktask-app.nf-dark .nf-dd-item.danger:hover { background: #3B1515 !important; }
+
+/* MODAL DARK MODE - using body class so sibling modals get styled */
+body.nf-sticktask-dark #sticktask-modal-root .nf-modal,
+body.nf-sticktask-dark #sticktask-settings-root .nf-modal {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-modal-head,
+body.nf-sticktask-dark #sticktask-settings-root .nf-modal-head,
+body.nf-sticktask-dark #sticktask-modal-root .nf-modal-foot,
+body.nf-sticktask-dark #sticktask-settings-root .nf-modal-foot {
+    border-color: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-modal-head h3,
+body.nf-sticktask-dark #sticktask-settings-root .nf-modal-head h3 {
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-field > span,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field > span {
+    color: #CBD5E1 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-field input,
+body.nf-sticktask-dark #sticktask-modal-root .nf-field select,
+body.nf-sticktask-dark #sticktask-modal-root .nf-field textarea,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field input,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field select,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field textarea {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-field input::placeholder,
+body.nf-sticktask-dark #sticktask-modal-root .nf-field textarea::placeholder,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field input::placeholder,
+body.nf-sticktask-dark #sticktask-settings-root .nf-field textarea::placeholder {
+    color: #64748B !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-btn-ghost,
+body.nf-sticktask-dark #sticktask-settings-root .nf-btn-ghost {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+    color: #CBD5E1 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-btn-ghost:hover,
+body.nf-sticktask-dark #sticktask-settings-root .nf-btn-ghost:hover {
+    background: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root .nf-setting-row {
+    border-color: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root .nf-setting-title {
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root .nf-setting-desc {
+    color: #94A3B8 !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root .nf-about {
+    border-color: #1E293B !important;
+    color: #94A3B8 !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root .nf-about strong {
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-dropdown,
+body.nf-sticktask-dark #sticktask-settings-root .nf-dropdown {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-dd-item,
+body.nf-sticktask-dark #sticktask-settings-root .nf-dd-item {
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-dd-item:hover,
+body.nf-sticktask-dark #sticktask-settings-root .nf-dd-item:hover {
+    background: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-dd-item.danger:hover,
+body.nf-sticktask-dark #sticktask-settings-root .nf-dd-item.danger:hover {
+    background: #3B1515 !important;
+}
+body.nf-sticktask-dark #sticktask-app .nf-mention-popup {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-app .nf-mention-item {
+    color: #F1F5F9 !important;
+}
+body.nf-sticktask-dark #sticktask-app .nf-mention-item:hover,
+body.nf-sticktask-dark #sticktask-app .nf-mention-item.active {
+    background: #1E293B !important;
+}
+body.nf-sticktask-dark #sticktask-app .nf-mention-empty {
+    color: #64748B !important;
+}
+
+/* Dark Mode Fixes */
+body.nf-sticktask-dark #sticktask-settings-root .nf-slider {
+    background-color: #334155 !important;
+}
+body.nf-sticktask-dark #sticktask-settings-root input:checked + .nf-slider {
+    background-color: #FF6B4A !important;
+}
+body.nf-sticktask-dark #sticktask-modal-root .nf-modal-backdrop,
+body.nf-sticktask-dark #sticktask-settings-root .nf-modal-backdrop {
+    background: rgba(0,0,0,.6) !important;
+}
+body.nf-sticktask-dark #sticktask-app .nf-mention-popup::-webkit-scrollbar-thumb { 
+    background: #334155 !important; 
+}
+/* ---------- 1.0.7: tags, focus, accessibility ---------- */
+#sticktask-app .nf-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+#sticktask-app .nf-priority, #sticktask-app .nf-due, #sticktask-app .nf-pinned-tag { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 20px !important; font-size: 10.5px; font-weight: 600; line-height: 1.6; border: 1px solid var(--nf-border) !important; color: var(--nf-text-2) !important; background: var(--nf-bg-soft) !important; }
+#sticktask-app .nf-priority-low { color: #475569 !important; }
+#sticktask-app .nf-priority-medium { color: #1D4ED8 !important; background: #EFF6FF !important; border-color: #BFDBFE !important; }
+#sticktask-app .nf-priority-high { color: #B45309 !important; background: #FFFBEB !important; border-color: #FDE68A !important; }
+#sticktask-app .nf-priority-urgent { color: #B91C1C !important; background: #FEF2F2 !important; border-color: #FECACA !important; }
+#sticktask-app .nf-due.nf-overdue { color: #B91C1C !important; background: #FEF2F2 !important; border-color: #FECACA !important; }
+#sticktask-app .nf-pinned-tag { color: var(--nf-primary-btn) !important; background: var(--nf-bg-active) !important; border-color: transparent !important; }
+#sticktask-app.nf-dark .nf-priority, #sticktask-app.nf-dark .nf-due, #sticktask-app.nf-dark .nf-pinned-tag { background: transparent !important; border-color: var(--nf-border) !important; }
+#sticktask-app.nf-dark .nf-priority-medium { color: #93C5FD !important; }
+#sticktask-app.nf-dark .nf-priority-high { color: #FCD34D !important; }
+#sticktask-app.nf-dark .nf-priority-urgent, #sticktask-app.nf-dark .nf-due.nf-overdue { color: #FCA5A5 !important; }
+#sticktask-app .nf-status-pill.nf-static { cursor: default; }
+#sticktask-app .nf-status-pill.nf-static:hover { opacity: 1; }
+#sticktask-app button.nf-status-pill { font: inherit; font-size: 11px; font-weight: 600; }
+
+/* Visible keyboard focus (mouse clicks are unaffected). */
+#sticktask-app :focus-visible, #sticktask-modal-root :focus-visible, #sticktask-settings-root :focus-visible { outline: 2px solid var(--nf-primary, #FF572B) !important; outline-offset: 2px !important; }
+#sticktask-app .nf-minimized-pill:focus-visible { outline-offset: 3px !important; }
+#sticktask-app .nf-dropdown .nf-dd-item:focus-visible { outline-offset: -2px !important; }
+#sticktask-app input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: searchfield-cancel-button; }
+
+@media (prefers-reduced-motion: reduce) {
+    #sticktask-app, #sticktask-app *, #sticktask-modal-root *, #sticktask-settings-root *, #sticktask-toast-container * { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+#sticktask-modal-root .nf-check { display: flex !important; align-items: center; gap: 8px; margin: 4px 0 0 !important; font-size: 13px !important; font-weight: 500; line-height: 1.4 !important; color: #334155 !important; cursor: pointer; font-family: var(--nf-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important; }
+#sticktask-modal-root .nf-check input { width: 16px; height: 16px; margin: 0 !important; accent-color: #FF572B; }
+body.nf-sticktask-dark #sticktask-modal-root .nf-check { color: #CBD5E1 !important; }
